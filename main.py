@@ -3,6 +3,13 @@ import torch.nn as nn
 import numpy as np
 import random
 import os
+import cv2
+
+# dataset.noise uses numba @njit/prange. Numba's default threading layer (tbb/omp) is not
+# fork-safe, so DataLoader workers segfault on their first simplex-noise call. Must be set
+# before dataset.noise imports numba. setdefault so the shell can still override.
+os.environ.setdefault('NUMBA_THREADING_LAYER', 'workqueue')
+os.environ.setdefault('NUMBA_NUM_THREADS', '1')
 from torch.utils.data import DataLoader
 import torch.backends.cudnn as cudnn
 from torch.nn import functional as F
@@ -29,6 +36,18 @@ def setup_seed(seed):
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
+def seed_worker(worker_id):
+    # Workers fork the parent's numpy/random state, so without this every worker would
+    # draw the SAME simplex noise and synth indices. torch.initial_seed() is already
+    # per-worker and derived from the global seed, so it keeps runs reproducible.
+    worker_seed = torch.initial_seed() % 2**32
+    np.random.seed(worker_seed)
+    random.seed(worker_seed)
+    # cv2 spins up a 64-thread pool; forked workers inherit it and segfault on the first
+    # cv2 call. One thread per worker is also what we want -- the workers give the
+    # parallelism, cv2's internal pool would just oversubscribe the CPU.
+    cv2.setNumThreads(0)
+
 def get_args():
     parser = ArgumentParser()
     parser.add_argument('--real_num', default = -1, type=int)
@@ -50,6 +69,8 @@ def get_args():
     parser.add_argument('--num_eval_epoch_start', default = 0, type=int)
     parser.add_argument('--is_adding_noise_for_synth', default = False, type=bool)
     parser.add_argument('--seed', default = 111, type=int)
+    parser.add_argument('--num_workers', default = 8, type=int)
+    parser.add_argument('--prefetch_factor', default = 4, type=int)
     pars = parser.parse_args()
     return pars
 
@@ -78,8 +99,20 @@ def train(_class_, pars):
         print('no augmented')
     train_data = MVTecDataset_train(root=train_path, transform=data_transform, real_num=pars.real_num, synth_path=pars.synth_folder, synth_num=pars.synth_num, augmentation=augmentation, is_adding_noise_for_synth=pars.is_adding_noise_for_synth)
     test_data = MVTecDataset_test(root=test_path, transform=data_transform, gt_transform=gt_transform)
-    train_dataloader = torch.utils.data.DataLoader(train_data, batch_size=pars.batch_size, shuffle=True, pin_memory=True)
-    test_dataloader = torch.utils.data.DataLoader(test_data, batch_size=1, shuffle=False, pin_memory=True)
+    loader_kwargs = {'num_workers': pars.num_workers}
+    if pars.num_workers > 0:
+        # must be set in the parent too: workers fork from here
+        cv2.setNumThreads(0)
+        loader_kwargs['persistent_workers'] = True
+        loader_kwargs['prefetch_factor'] = pars.prefetch_factor
+    loader_gen = torch.Generator()
+    loader_gen.manual_seed(pars.seed)
+    print(f'DataLoader workers: {pars.num_workers}')
+
+    train_dataloader = torch.utils.data.DataLoader(train_data, batch_size=pars.batch_size, shuffle=True, pin_memory=True,
+                                                  worker_init_fn=seed_worker, generator=loader_gen, **loader_kwargs)
+    test_dataloader = torch.utils.data.DataLoader(test_data, batch_size=1, shuffle=False, pin_memory=True,
+                                                  worker_init_fn=seed_worker, **loader_kwargs)
 
     # Use pretrained ImageNet for encoder
     encoder, bn = wide_resnet50_2(pretrained=True)
@@ -182,10 +215,15 @@ def train(_class_, pars):
                 optimizer_proj.zero_grad()
                 optimizer_distill.zero_grad()
             
-            total_loss_running += loss.detach().cpu().item()
-            loss_proj_running += L_proj.detach().cpu().item()
-            loss_distill_running += L_distill.detach().cpu().item()
-            
+            total_loss_running += loss.detach().double()
+            loss_proj_running += L_proj.detach().double()
+            loss_distill_running += L_distill.detach().double()
+
+        # single GPU->CPU sync per epoch instead of 3 per batch
+        total_loss_running = float(total_loss_running)
+        loss_proj_running = float(loss_proj_running)
+        loss_distill_running = float(loss_distill_running)
+
         if epoch % pars.num_eval_epoch == 0 and epoch >= pars.num_eval_epoch_start:
             auroc_px, auroc_sp, aupro_px = evaluation_multi_proj(encoder, proj_layer, bn, decoder, test_dataloader, device)        
             auroc_px_list.append(auroc_px)
@@ -221,6 +259,9 @@ def train(_class_, pars):
             ax[2][1].plot(total_loss)
             ax[2][1].set_title('total_loss')
             plt.savefig(pars.save_folder + '/' + _class_ + '/monitor_traning.png', dpi = 100)
+            # gcf() above and subplots() here each make a figure every epoch; without this
+            # 600 of them pile up over 300 epochs and the epoch time drifts 83s -> 104s.
+            plt.close('all')
 
             # Save auroc_sp_list as txt file
             with open(os.path.join(pars.save_folder, _class_, 'auroc_sp_list.txt'), 'a') as f:

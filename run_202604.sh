@@ -490,27 +490,186 @@ num_epoch=300
 # next have to run for screw & pill num_of_synth [50, 100, 150]
 
 
-python main.py --save_folder ./RD_aiv_screw_256_synt50_260309_bin_01 \
+# python main.py --save_folder ./RD_aiv_screw_256_synt50_260309_bin_01 \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
+#         --num_epoch 300 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_050_00 \
+#         --classes aiv_screw_3
+
+# python main.py --save_folder ./RD_aiv_screw_256_synt100_260309_bin_01 \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
+#         --num_epoch 300 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_100_00 \
+#         --classes aiv_screw_3
+
+# python main.py --save_folder ./RD_aiv_screw_256_synt150_260309_bin_01 \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
+#         --num_epoch 300 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_150_00 \
+#         --classes aiv_screw_3
+        
+# python main.py --save_folder ./RD_aiv_screw_256_synt200_260309_bin_01 \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
+#         --num_epoch 300 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01 \
+#         --classes aiv_screw_3
+        
+
+# # 20260414 pill 재실험
+# python main.py --save_folder ./RD_pill_synt200_260227_bin_02_256_truncated_zeroshot \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_200 \
+#         --real_num 0 \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt50_260227_bin_02_256_truncated \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_50 \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt100_260227_bin_02_256_truncated \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_100 \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt150_260227_bin_02_256_truncated \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_150 \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt50_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_50_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt100_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_100_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt150_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_150_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt200_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_200_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt200_260227_bin_02_256_truncated \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_200 \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt50_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_50_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt100_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_100_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt150_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_150_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt200_260227_bin_02_256_truncated_goodonly \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_200_good \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt200_260227_bin_02_256_truncated_goodonly_noise \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_200_good \
+#         --is_adding_noise_for_synth True \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt150_260227_bin_02_256_truncated_goodonly_noise \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_150_good \
+#         --is_adding_noise_for_synth True \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt100_260227_bin_02_256_truncated_goodonly_noise \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_100_good \
+#         --is_adding_noise_for_synth True \
+#         --classes pill
+
+# python main.py --save_folder ./RD_pill_synt50_260227_bin_02_256_truncated_goodonly_noise \
+#         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+#         --num_epoch 200 \
+#         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/pill_20260227_bins_truncated/bin_02_256_50_good \
+#         --is_adding_noise_for_synth True \
+#         --classes pill
+
+# # aiv screw 20260415 재실험 goodonly만
+python main.py --save_folder ./RD_aiv_screw_256_synt50_260309_bin_01_good \
         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
         --num_epoch 300 \
         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_050_00 \
         --classes aiv_screw_3
 
-python main.py --save_folder ./RD_aiv_screw_256_synt100_260309_bin_01 \
+python main.py --save_folder ./RD_aiv_screw_256_synt100_260309_bin_01_good \
         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
         --num_epoch 300 \
         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_100_00 \
         --classes aiv_screw_3
 
-python main.py --save_folder ./RD_aiv_screw_256_synt150_260309_bin_01 \
+python main.py --save_folder ./RD_aiv_screw_256_synt150_260309_bin_01_good \
         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
         --num_epoch 300 \
         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01_150_00 \
         --classes aiv_screw_3
         
-python main.py --save_folder ./RD_aiv_screw_256_synt200_260309_bin_01 \
+python main.py --save_folder ./RD_aiv_screw_256_synt200_260309_bin_01_good \
         --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/aiv_mvtec/ \
         --num_epoch 300 \
         --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/aiv_synthetic_screw_20260309/bin_01 \
         --classes aiv_screw_3
-        
+
+
+# mvtec screw good only 갯수별 학습
+python main.py --save_folder ./RD_screw_synt_260227_bin_050_00_good \
+        --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+        --num_epoch 280 \
+        --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/screw_20260227_bins/bin_050_00_good \
+        --classes screw
+
+python main.py --save_folder ./RD_screw_synt_260227_bin_100_00_good \
+        --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+        --num_epoch 280 \
+        --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/screw_20260227_bins/bin_100_00_good \
+        --classes screw
+
+python main.py --save_folder ./RD_screw_synt_260227_bin_150_00_good \
+        --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+        --num_epoch 280 \
+        --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/screw_20260227_bins/bin_150_00_good \
+        --classes screw
+
+python main.py --save_folder ./RD_screw_synt_260227_bin_200_00_good \
+        --data_folder /media/nvme0n1p1/datasets/anomaly_datasets/mvtec/ \
+        --num_epoch 280 \
+        --synth_folder /media/nvme0n1p1/datasets/anomaly_datasets/synthetic_topo_2026/screw_20260227_bins/bin_200_00_good \
+        --classes screw
